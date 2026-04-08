@@ -1,0 +1,94 @@
+CREATE DATABASE IF NOT EXISTS pure_rx;
+USE pure_rx;
+
+-- Users table
+CREATE TABLE users (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Insert default admin user (password: admin123)
+INSERT INTO users (username, password) VALUES ('admin', MD5('admin123'));
+
+-- Settings table
+CREATE TABLE settings (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    shop_name VARCHAR(100) DEFAULT 'Pure Rx',
+    address TEXT,
+    contact VARCHAR(20),
+    gst_no VARCHAR(20),
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- Insert default settings
+INSERT INTO settings (shop_name, address, contact) VALUES ('Pure Rx', 'Your Store Address', '9876543210');
+
+-- Suppliers table
+CREATE TABLE suppliers (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    supplier_name VARCHAR(100) NOT NULL,
+    phone VARCHAR(20),
+    address TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Medicines table
+CREATE TABLE medicines (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    medicine_name VARCHAR(200) NOT NULL,
+    category VARCHAR(50),
+    generic_name VARCHAR(200),
+    brand VARCHAR(100),
+    purchase_price DECIMAL(10,2),
+    selling_price DECIMAL(10,2),
+    stock_quantity INT DEFAULT 0,
+    min_stock_level INT DEFAULT 10,
+    batch_no VARCHAR(50),
+    expiry_date DATE,
+    company_name VARCHAR(100),
+    rack_no VARCHAR(20),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- Purchases table
+CREATE TABLE purchases (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    supplier_id INT,
+    medicine_id INT,
+    quantity INT,
+    purchase_price DECIMAL(10,2),
+    total_amount DECIMAL(10,2),
+    purchase_date DATE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (supplier_id) REFERENCES suppliers(id),
+    FOREIGN KEY (medicine_id) REFERENCES medicines(id)
+);
+
+-- Bills table
+CREATE TABLE bills (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    bill_no VARCHAR(50) UNIQUE,
+    customer_name VARCHAR(100),
+    customer_phone VARCHAR(20),
+    total_amount DECIMAL(10,2),
+    discount DECIMAL(10,2) DEFAULT 0,
+    net_amount DECIMAL(10,2),
+    payment_method VARCHAR(20) DEFAULT 'Cash',
+    bill_date DATE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Bill items table
+CREATE TABLE bill_items (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    bill_id INT,
+    medicine_id INT,
+    quantity INT,
+    price DECIMAL(10,2),
+    total DECIMAL(10,2),
+    FOREIGN KEY (bill_id) REFERENCES bills(id) ON DELETE CASCADE,
+    FOREIGN KEY (medicine_id) REFERENCES medicines(id)
+);

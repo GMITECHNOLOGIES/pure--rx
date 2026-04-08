@@ -1,0 +1,56 @@
+pure-rx/
+│
+├── index.php
+│
+├── auth/
+│   ├── login.php
+│   ├── process_login.php
+│   └── check_auth.php
+│
+├── dashboard/
+│   └── index.php
+│
+├── medicines/
+│   ├── index.php
+│   ├── add.php
+│   ├── edit.php
+│   └── delete.php
+│
+├── billing/
+│   ├── index.php
+│   ├── create.php
+│   ├── save_bill.php
+│   ├── get_medicine.php
+│   └── print.php
+│
+├── inventory/
+│   └── index.php
+│
+├── suppliers/
+│   ├── index.php
+│   ├── add.php
+│   ├── edit.php
+│   └── delete.php
+│
+├── purchases/
+│   ├── index.php
+│   └── add.php
+│
+├── reports/
+│   └── index.php
+│
+├── settings/
+│   └── index.php
+│
+├── backup/
+│   ├── export.php
+│   └── restore.php
+│
+├── includes/
+│   ├── header.php
+│   ├── footer.php
+│   └── functions.php
+│
+└── assets/
+    └── js/
+        └── billing.js
